@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Enterprise AI Assistant
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="/static/css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
+    >
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+</head>
+
+<body>
+
+<!-- ===================================================== -->
+<!-- LEFT SIDEBAR -->
+<!-- ===================================================== -->
+
+<aside
+    id="sidebar"
+    class="sidebar"
+>
+
+    <div class="sidebar-top">
+
+        <div class="brand">
+
+            <div class="logo">
+                Enterprise AI
+            </div>
+
+            <div class="logo-subtitle">
+                Knowledge Assistant
+            </div>
+
+        </div>
+
+        <button
+            id="toggleLeft"
+            class="icon-btn"
+        >
+            <i class="fas fa-chevron-left"></i>
+        </button>
+
+    </div>
+
+    <button
+        class="new-chat-btn"
+        onclick="startNewChat()"
+    >
+        <i class="fas fa-plus"></i>
+        New Chat
+    </button>
+
+    <div class="search-box">
+
+        <i class="fas fa-search"></i>
+
+        <input
+            type="text"
+            placeholder="Search conversations..."
+        >
+
+    </div>
+
+    <div class="history-title">
+        Conversations
+    </div>
+
+    <div id="chat-history">
+
+        <div class="empty-state">
+            No conversations yet
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div class="history-title">
+        Knowledge Base
+    </div>
+
+    <div class="upload-section">
+
+        <label
+            for="pdfUpload"
+            class="upload-dropzone"
+        >
+
+            <i class="fas fa-file-alt"></i>
+
+            <h4>
+                Upload Documents
+            </h4>
+
+            <p>
+                PDF files supported
+            </p>
+
+            <span id="selectedFile">
+                No files selected
+            </span>
+
+        </label>
+
+        <input
+            type="file"
+            id="pdfUpload"
+            accept=".pdf"
+            multiple
+            hidden
+            onchange="showSelectedFiles()"
+        >
+
+        <button
+            onclick="uploadDocuments()"
+            class="upload-btn"
+        >
+            <i class="fas fa-upload"></i>
+            Upload
+        </button>
+
+        <div id="uploadStatus"></div>
+
+    </div>
+
+    <div class="sidebar-footer">
+
+        Version 1.0
+
+    </div>
+
+</aside>
+
+<!-- ===================================================== -->
+<!-- MAIN -->
+<!-- ===================================================== -->
+
+<main class="main">
+
+    <div class="header">
+
+        <div>
+
+            <h2>
+                Enterprise AI Assistant
+            </h2>
+
+            <p class="header-subtitle">
+                Retrieval Augmented Generation • LangSmith • Analytics
+            </p>
+
+        </div>
+
+        <div class="status-badge">
+
+            <span class="status-dot"></span>
+            Online
+
+        </div>
+
+    </div>
+
+    <div id="messages">
+
+        <div class="welcome">
+
+            <h1>
+                How can I help today?
+            </h1>
+
+            <p>
+                Ask questions, upload documents,
+                retrieve answers with citations,
+                and analyze model performance.
+            </p>
+
+            <div class="suggestions">
+
+                <button
+                    onclick="fillPrompt('Explain RAG Architecture')"
+                >
+                    Explain RAG
+                </button>
+
+                <button
+                    onclick="fillPrompt('What is Hybrid Search?')"
+                >
+                    Hybrid Search
+                </button>
+
+                <button
+                    onclick="fillPrompt('Explain LangSmith')"
+                >
+                    LangSmith
+                </button>
+
+                <button
+                    onclick="fillPrompt('How does ChromaDB work?')"
+                >
+                    ChromaDB
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="input-container">
+
+        <input
+            id="message"
+            type="text"
+            placeholder="Message Enterprise AI..."
+        >
+
+        <button
+            onclick="sendMessage()"
+            id="sendBtn"
+        >
+            <i class="fas fa-paper-plane"></i>
+        </button>
+
+    </div>
+
+</main>
+
+<!-- ===================================================== -->
+<!-- ANALYTICS -->
+<!-- ===================================================== -->
+
+<aside
+    id="analytics"
+    class="analytics"
+>
+
+    <div class="analytics-header">
+
+        <h3>
+            Usage Metrics
+        </h3>
+
+        <button
+            id="toggleRight"
+            class="icon-btn"
+        >
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+    </div>
+
+    <div id="tokens">
+
+        <div class="metric-card">
+            <span>Total Tokens</span>
+            <strong id="totalTokens">0</strong>
+        </div>
+
+        <div class="metric-card">
+            <span>Prompt Tokens</span>
+            <strong id="promptTokens">0</strong>
+        </div>
+
+        <div class="metric-card">
+            <span>Completion Tokens</span>
+            <strong id="completionTokens">0</strong>
+        </div>
+
+        <div class="metric-card">
+            <span>Response Time</span>
+            <strong id="responseTime">0s</strong>
+        </div>
+
+        <div class="metric-card">
+            <span>Estimated Cost</span>
+            <strong id="cost">$0</strong>
+        </div>
+
+        <div class="metric-card">
+            <span>Model</span>
+            <strong id="model">GPT-4o-mini</strong>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div class="history-title">
+        Knowledge Statistics
+    </div>
+
+    <div class="metric-card">
+        <span>Documents</span>
+        <strong id="docCount">0</strong>
+    </div>
+
+    <div class="metric-card">
+        <span>Chunks</span>
+        <strong id="chunkCount">0</strong>
+    </div>
+
+</aside>
+
+<script src="/static/js/chat.js"></script>
+
+</body>
+
+</html>

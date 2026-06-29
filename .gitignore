@@ -1,0 +1,88 @@
+__pycache__/
+*.pyc
+
+.venv/
+venv/
+
+.env
+
+*.db
+*.sqlite
+*.sqlite3
+
+data/vector_db/
+vector_store/
+chroma_db/
+
+uploads/
+*.pdf
+
+.streamlit/
+
+.vscode/
+.idea/
+
+.DS_Store
+*.log# =====================
+# Python
+# =====================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.venv/
+venv/
+env/
+
+# =====================
+# Environment
+# =====================
+.env
+
+# =====================
+# Databases
+# =====================
+*.db
+*.sqlite
+*.sqlite3
+
+# =====================
+# Vector Stores / RAG
+# =====================
+vector_store/
+data/vector_db/
+chroma_db/
+
+# =====================
+# Streamlit
+# =====================
+.streamlit/
+
+# =====================
+# Uploads / runtime files
+# =====================
+uploads/
+tmp/
+temp/
+*.pdf
+
+# =====================
+# IDE
+# =====================
+.vscode/
+.idea/
+
+# =====================
+# OS
+# =====================
+.DS_Store
+
+# =====================
+# Logs
+# =====================
+*.logvenv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
